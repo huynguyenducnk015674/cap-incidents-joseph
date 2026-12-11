@@ -1,0 +1,16 @@
+@base = http://localhost:4004/odata/v4/processor
+ 
+### Đọc một incident theo khóa (UUID không có dấu nháy)
+GET {{base}}/Incidents(1a000000-0000-4000-8000-000000000001)
+ 
+### Sửa trạng thái
+PATCH {{base}}/Incidents(1a000000-0000-4000-8000-000000000001)
+Content-Type: application/json
+ 
+{ "status": "I" }
+ 
+### Xóa
+DELETE {{base}}/Incidents(1a000000-0000-4000-8000-000000000002)
+ 
+### Đọc lại bản ghi vừa xóa
+GET {{base}}/Incidents(1a000000-0000-4000-8000-000000000002)
